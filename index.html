@@ -1,10 +1,9 @@
-index.html
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>個人開銷管理系統｜雲端記帳網頁版</title>
+  <title>個人開銷管理系統｜記帳網頁版</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -659,11 +658,12 @@ index.html
       }
       banner.classList.remove('hidden');
       container.innerHTML = alerts.map(a => {
-        const isOver = a.ratio >= 100;
+        const isOver = a.ratio > 100;
+        const isFull = a.ratio === 100;
         return `
           <div class="rounded-xl border px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-sm ${isOver ? 'bg-rose-50 border-rose-200 text-rose-800' : 'bg-amber-50 border-amber-200 text-amber-800'}">
             <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded-md text-xs font-bold text-white ${isOver ? 'bg-rose-600' : 'bg-amber-500'}">${isOver ? '已超支' : '達 80% 警戒'}</span>
+              <span class="px-2 py-0.5 rounded-md text-xs font-bold text-white ${isOver ? 'bg-rose-600' : 'bg-amber-500'}">${isOver ? '已超支' : (isFull ? '已達預算上限' : '達 80% 警戒')}</span>
               <span class="font-semibold">【${escapeHtml(a.label)}】</span>
               <span>${a.month} 淨支出 <strong>${fmtMoney(a.net)}</strong> 元 / 預算 ${fmtMoney(a.budget)} 元</span>
             </div>
